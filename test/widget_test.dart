@@ -95,8 +95,29 @@ void main() {
     });
   }
 
+  testWidgets('По умолчанию через 10 секунд открывается lka://pay', (t) async {
+    final opened = <Uri>[];
+    t.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await t.pumpWidget(
+      LinkTimer(
+        now: t.binding.clock.now,
+        open: (uri) async {
+          opened.add(uri);
+          return true;
+        },
+      ),
+    );
+    expect(find.text('lka://pay'), findsOneWidget);
+    await t.tap(find.text('Запустить таймер'));
+    await t.pump(const Duration(seconds: 9));
+    expect(opened, isEmpty);
+    await t.pump(const Duration(seconds: 1));
+    expect(opened, [Uri.parse('lka://pay')]);
+  });
+
   testWidgets('Невалидная форма не запускает таймер', (t) async {
     await t.pumpWidget(const LinkTimer());
+    await t.enterText(find.byType(TextFormField).first, '');
     await t.enterText(find.byType(TextFormField).last, '0');
     await t.tap(find.text('Запустить таймер'));
     await t.pump();

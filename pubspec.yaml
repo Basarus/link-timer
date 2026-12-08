@@ -1,7 +1,7 @@
 name: link_timer
 description: Открывает указанную ссылку по одноразовому таймеру.
 publish_to: none
-version: 1.0.0+1
+version: 1.0.1+2
 environment:
   sdk: ^3.12.0
 dependencies:

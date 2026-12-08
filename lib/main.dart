@@ -67,7 +67,7 @@ class _Home extends StatefulWidget {
 }
 
 class _HomeState extends State<_Home> with WidgetsBindingObserver {
-  final link = TextEditingController();
+  final link = TextEditingController(text: 'lka://pay');
   final delay = TextEditingController(text: '10');
   final form = GlobalKey<FormState>();
   DateTime? deadline;
